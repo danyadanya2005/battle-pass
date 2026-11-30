@@ -2,11 +2,10 @@
 buildscript {
     repositories {
         gradlePluginPortal()
-        mavenCentral()
     }
 
     dependencies {
-        classpath 'com.github.johnrengelman:shadow:5.2.0'
+        classpath 'com.github.johnrengelman.shadow:com.github.johnrengelman.shadow.gradle.plugin:5.2.0'
     }
 }
 
