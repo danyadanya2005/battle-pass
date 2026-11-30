@@ -1,0 +1,31 @@
+
+name: Build BattlePass
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Build plugin
+        run: chmod +x gradlew && ./gradlew clean shadowJar
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: BattlePass
+          path: build/libs/*.jar
