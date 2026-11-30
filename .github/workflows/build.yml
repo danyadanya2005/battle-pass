@@ -24,6 +24,15 @@ jobs:
       - name: Build plugin
         run: chmod +x gradlew && ./gradlew clean shadowJar
 
+      - name: Check JAR contents
+        run: |
+          echo "=== BattlePlugin.java ==="
+          find . -name "BattlePlugin.java"
+          echo "=== Compiled classes ==="
+          find build/classes -type f | head -100
+          echo "=== JAR contents ==="
+          jar tf build/libs/battle-pass-3.13.jar | grep -E 'BattlePlugin|plugin.yml' || true
+
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
